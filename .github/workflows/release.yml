@@ -33,6 +33,8 @@ permissions:
 
 jobs:
   weekly:
+    # WSM's fork: upstream's releases are upstream's.
+    if: github.repository == 'steelbrain/metal2vulkan'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
