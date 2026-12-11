@@ -1,5 +1,11 @@
 # metal2vulkan
 
+> **WSM's maintained version.** This is the metal2vulkan that [WSM](https://github.com/awakcon1234/wsm)
+> builds on, based on [steelbrain/metal2vulkan](https://github.com/steelbrain/metal2vulkan) with WSM's
+> fixes on top (branch `wsm`). WSM's reims-vgpu is
+> [awakcon1234/reims-vgpu](https://github.com/awakcon1234/reims-vgpu), its QEMU
+> [awakcon1234/qemu-reims-vgpu](https://github.com/awakcon1234/qemu-reims-vgpu).
+
 [![License: GPL-2.0-or-later OR LGPL-3.0-or-later](https://img.shields.io/badge/License-GPL%202.0%20or%20later%20OR%20LGPL%203.0%20or%20later-blue.svg)](LICENSE)
 
 metal2vulkan runs Metal shaders and Metal programs on Vulkan. It reads **Metal AIR** (a metallib,
@@ -42,12 +48,12 @@ revision:
 
 ```toml
 [dependencies]
-metal2vulkan = { git = "https://github.com/steelbrain/metal2vulkan", rev = "<sha>" }
+metal2vulkan = { git = "https://github.com/awakcon1234/metal2vulkan", rev = "<sha>" }
 # For the Metal API on Vulkan:
-metal2vulkan-runtime = { git = "https://github.com/steelbrain/metal2vulkan", rev = "<sha>" }
+metal2vulkan-runtime = { git = "https://github.com/awakcon1234/metal2vulkan", rev = "<sha>" }
 ```
 
-The weekly releases on [GitHub](https://github.com/steelbrain/metal2vulkan/releases) are tagged
+The weekly releases on [upstream's GitHub](https://github.com/steelbrain/metal2vulkan/releases) are tagged
 with the project version of their commit, `YYYY-MM-DD.abcdef0`: its committer date in UTC and the
 first seven characters of its sha (`scripts/project-version`), usable as `tag = "<version>"`; the
 crates' Cargo version, which `metal2vulkan --version` prints, does not follow it.
@@ -65,7 +71,7 @@ loader at run time and needs a Vulkan 1.3 device with what its README's Floor li
 ## Command line
 
 ```sh
-cargo install --git https://github.com/steelbrain/metal2vulkan metal2vulkan --features cli
+cargo install --git https://github.com/awakcon1234/metal2vulkan --branch wsm metal2vulkan --features cli
 ```
 
 The command compiles one pipeline of a metallib, an AIR bitcode module or an LLVM text module
